@@ -21,34 +21,34 @@ public class BasicController {
     // 하나의 페이지에 한 매핑만, 또 각 매핑에 바로 밑 하나의 메소드만 가능함
     // @GetMapping("/")
     // @ResponseBody
-    String greet(){     // html 보내는 기능
-        return "<h1>반가워용</h1>";
-    }
+//    String greet(){     // html 보내는 기능
+//        return "<h1>반가워용</h1>";
+//    }
 
-    // 위처럼 하거나, html 파일 만들고 그걸 전송할 수도 있다.
-    // 파일을 전송하려면 RespnseBody를 빼야 함
-    // @GetMapping("/")
-    String send(){
-        return "index.html"; // resources/static에 있는 파일!
-                             // 하위 폴더에 있는 파일이라면 폴더명/파일명
-    }
-
-    // 도메인/about 접속 시 기능 작성, about 페이지 생성됨
-    @GetMapping("/about")    // about 페이지 접속 시
-    @ResponseBody
-    String introduce(){     // 소개 기능
-        return "about 페이지";
-    }
-
-    // 숙제 - /date 접속 시 현재 날자와 시간을 보내주는 기능
-    @GetMapping("/date")
-    @ResponseBody
-    String date(){
-        LocalDateTime now = LocalDateTime.now();
-        String formatedNow = now.format(DateTimeFormatter.ofPattern("yyyy.MM.dd(HH:mm:ss)"));
-
-        return formatedNow;
-        // return LocalDateTime.now().toString();
-        // return ZonedDateTime.now().toString();
-    }
+//    // 위처럼 하거나, html 파일 만들고 그걸 전송할 수도 있다.
+//    // 파일을 전송하려면 RespnseBody를 빼야 함
+//    // @GetMapping("/")
+//    String send(){
+//        return "index.html"; // resources/static에 있는 파일!
+//                             // 하위 폴더에 있는 파일이라면 폴더명/파일명
+//    }
+//
+//    // 도메인/about 접속 시 기능 작성, about 페이지 생성됨
+//    @GetMapping("/about")    // about 페이지 접속 시
+//    @ResponseBody
+//    String introduce(){     // 소개 기능
+//        return "about 페이지";
+//    }
+//
+//    // 숙제 - /date 접속 시 현재 날자와 시간을 보내주는 기능
+//    @GetMapping("/date")
+//    @ResponseBody
+//    String date(){
+//        LocalDateTime now = LocalDateTime.now();
+//        String formatedNow = now.format(DateTimeFormatter.ofPattern("yyyy.MM.dd(HH:mm:ss)"));
+//
+//        return formatedNow;
+//        // return LocalDateTime.now().toString();
+//        // return ZonedDateTime.now().toString();
+//    }
 }
